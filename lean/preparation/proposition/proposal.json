@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive finite dimension $d$ and each choice of nonempty finite outcome sets $X$ and $Y$, let $\\mathcal O_X^d \\times \\mathcal O_Y^d$ be the space of pairs of POVMs on $\\mathbb C^d$ with those respective outcome sets. Equip it with the relative topology from entrywise convergence of the effect matrices. Determine which of the broadcastable, one-side broadcastable, mutually nondisturbing, and nondisturbing layers are open and which are closed in this space.",
+      "id": "parameters-and-topology",
+      "lean_fragment": "  ∀ (d m n : ℕ), 0 < d → 0 < m → 0 < n →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let identityEffect : M := 1\n    let isDensity (ρ : M) : Prop := Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let Observable (k : ℕ) :=\n      {A : Fin k → M // (∀ x, Matrix.PosSemidef (A x)) ∧ ∑ x, A x = identityEffect}\n    let Pair := Observable m × Observable n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM is a family of positive semidefinite effects that sum to the identity $I$. A state $\\rho$ is a positive semidefinite matrix with $\\operatorname{Tr}\\rho=1$. Quantum channels are completely positive trace-preserving maps. The layers include every pair satisfying the corresponding condition.",
+      "id": "states-and-channels",
+      "lean_fragment": "    let M := Matrix (Fin d) (Fin d) ℂ\n    let identityEffect : M := 1\n    let isDensity (ρ : M) : Prop := Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let Observable (k : ℕ) :=\n      {A : Fin k → M // (∀ x, Matrix.PosSemidef (A x)) ∧ ∑ x, A x = identityEffect}\n    let Pair := Observable m × Observable n\n    let Choi (out : Type) := Matrix (Fin d × out) (Fin d × out) ℂ\n    let isTracePreserving (out : Type) [Fintype out] (J : Choi out) : Prop :=\n      ∀ i j : Fin d, (∑ a : out, J (i, a) (j, a)) = identityEffect i j\n    let applyChoi (out : Type) (J : Choi out) (ρ : M) : Matrix out out ℂ :=\n      Matrix.of fun a b => ∑ i : Fin d, ∑ j : Fin d, ρ i j * J (i, a) (j, b)\n    let Output := Fin d × Fin d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- A pair $(A,B)$ is broadcastable if a single channel $\\Lambda$ from the input to two copies of that system satisfies, for every state $\\rho$ and every effect $E$ of either POVM,\n  $$\\operatorname{Tr}(\\rho E)=\\operatorname{Tr}[\\Lambda(\\rho)(E\\otimes I)]=\\operatorname{Tr}[\\Lambda(\\rho)(I\\otimes E)].$$",
+      "id": "broadcastability",
+      "lean_fragment": "    let preservesLeft (J : Choi Output) (ρ E : M) : Prop :=\n      Matrix.trace (applyChoi Output J ρ * (E ⊗ₖ identityEffect)) = Matrix.trace (ρ * E)\n    let preservesRight (J : Choi Output) (ρ E : M) : Prop :=\n      Matrix.trace (applyChoi Output J ρ * (identityEffect ⊗ₖ E)) = Matrix.trace (ρ * E)\n    let broadcastable : Set Pair :=\n      {p | ∃ J : Choi Output,\n        Matrix.PosSemidef J ∧ isTracePreserving Output J ∧\n        ∀ ρ : M, isDensity ρ →\n          (∀ x : Fin m, preservesLeft J ρ (p.1.val x) ∧ preservesRight J ρ (p.1.val x)) ∧\n          (∀ y : Fin n, preservesLeft J ρ (p.2.val y) ∧ preservesRight J ρ (p.2.val y))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The pair is one-side broadcastable if one such channel satisfies $\\operatorname{Tr}(\\rho A_x)=\\operatorname{Tr}[\\Lambda(\\rho)(A_x\\otimes I)]$ and $\\operatorname{Tr}(\\rho B_y)=\\operatorname{Tr}[\\Lambda(\\rho)(I\\otimes B_y)]$ for every $\\rho$, $x\\in X$, and $y\\in Y$.",
+      "id": "one-side-broadcastability",
+      "lean_fragment": "    let oneSideBroadcastable : Set Pair :=\n      {p | ∃ J : Choi Output,\n        Matrix.PosSemidef J ∧ isTracePreserving Output J ∧\n        ∀ ρ : M, isDensity ρ →\n          (∀ x : Fin m, preservesLeft J ρ (p.1.val x)) ∧\n          (∀ y : Fin n, preservesRight J ρ (p.2.val y))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Measuring $A$ without disturbing $B$ means that there is an instrument $(\\mathcal I_x)_{x\\in X}$ from the system to itself. Its maps are completely positive and their sum $\\mathcal I_{\\rm tot}=\\sum_{x\\in X}\\mathcal I_x$ is trace-preserving. It satisfies $\\operatorname{Tr}[\\mathcal I_x(\\rho)]=\\operatorname{Tr}(\\rho A_x)$ and $\\operatorname{Tr}[\\mathcal I_{\\rm tot}(\\rho) B_y]=\\operatorname{Tr}(\\rho B_y)$ for every $\\rho$, $x\\in X$, and $y\\in Y$. The reverse direction exchanges $A$ and $B$. Mutual nondisturbance requires instruments for both directions. Nondisturbance requires an instrument for at least one direction.",
+      "id": "instrument-directions",
+      "lean_fragment": "    let measuresWithoutDisturbing (k l : ℕ) (A : Fin k → M) (B : Fin l → M) : Prop :=\n      ∃ J : Fin k → Choi (Fin d),\n        (∀ x, Matrix.PosSemidef (J x)) ∧ isTracePreserving (Fin d) (∑ x, J x) ∧\n        ∀ ρ : M, isDensity ρ →\n          (∀ x : Fin k, Matrix.trace (applyChoi (Fin d) (J x) ρ) = Matrix.trace (ρ * A x)) ∧\n          (∀ y : Fin l,\n            Matrix.trace (applyChoi (Fin d) (∑ x, J x) ρ * B y) = Matrix.trace (ρ * B y))\n    let forward : Set Pair := {p | measuresWithoutDisturbing m n p.1.val p.2.val}\n    let backward : Set Pair := {p | measuresWithoutDisturbing n m p.2.val p.1.val}\n    let mutuallyNondisturbing : Set Pair := forward ∩ backward\n    let nondisturbing : Set Pair := forward ∪ backward",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for a proof that all four layers are closed for every such choice of parameters and that their openness is classified as follows. Write $m=|X|$ and $n=|Y|$.",
+      "id": "four-closedness-obligations",
+      "lean_fragment": "    IsClosed broadcastable ∧ IsClosed oneSideBroadcastable ∧\n    IsClosed mutuallyNondisturbing ∧ IsClosed nondisturbing ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The broadcastable layer is open exactly when $d=1$, or $m=1$ and $n\\le 2$, or $n=1$ and $m\\le 2$.",
+      "id": "broadcastability-openness",
+      "lean_fragment": "    let openBroadcasting := d = 1 ∨ (m = 1 ∧ n ≤ 2) ∨ (n = 1 ∧ m ≤ 2)\n    let openOtherLayers := d = 1 ∨ m = 1 ∨ n = 1\n    IsClosed broadcastable ∧ IsClosed oneSideBroadcastable ∧\n    IsClosed mutuallyNondisturbing ∧ IsClosed nondisturbing ∧\n    (IsOpen broadcastable ↔ openBroadcasting) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Each of the other three layers is open exactly when $d=1$, $m=1$, or $n=1$.",
+      "id": "other-layers-openness",
+      "lean_fragment": "    let openOtherLayers := d = 1 ∨ m = 1 ∨ n = 1\n    IsClosed broadcastable ∧ IsClosed oneSideBroadcastable ∧\n    IsClosed mutuallyNondisturbing ∧ IsClosed nondisturbing ∧\n    (IsOpen broadcastable ↔ openBroadcasting) ∧\n    (IsOpen oneSideBroadcastable ↔ openOtherLayers) ∧\n    (IsOpen mutuallyNondisturbing ↔ openOtherLayers) ∧\n    (IsOpen nondisturbing ↔ openOtherLayers)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e415612ccb105a2dba989743496a34c323ef060a",
+  "reading": {
+    "en": {
+      "contribution": "The target gives one closedness claim per layer and classifies openness in terms of the Hilbert space dimension and the two outcome counts. The pair space has the topology of convergence in every effect matrix entry.",
+      "credit": "Arindam Mitra posed the topology question in the second item of his conclusion and presented the layer definitions in the preliminaries, where he credited Teiko Heinosaari for the hierarchy.",
+      "motivation": "The topology of measurement pairs determines whether membership in a layer is preserved by limits and whether it persists under small changes. Mitra asks about these two properties for four classicality layers.",
+      "statement": "For each positive finite dimension $d$ and each choice of nonempty finite outcome sets $X$ and $Y$, let $\\mathcal O_X^d \\times \\mathcal O_Y^d$ be the space of pairs of POVMs on $\\mathbb C^d$ with those respective outcome sets. Equip it with the relative topology from entrywise convergence of the effect matrices. Determine which of the broadcastable, one-side broadcastable, mutually nondisturbing, and nondisturbing layers are open and which are closed in this space.\n\nThe Lean target asks for a proof that all four layers are closed for every such choice of parameters and that their openness is classified as follows. Write $m=|X|$ and $n=|Y|$.\n\n- The broadcastable layer is open exactly when $d=1$, or $m=1$ and $n\\le 2$, or $n=1$ and $m\\le 2$.\n- Each of the other three layers is open exactly when $d=1$, $m=1$, or $n=1$.",
+      "title": "Which layers of quantum measurement classicality are open or closed?"
+    },
+    "zh": {
+      "contribution": "目标逐层陈述闭性，并按希尔伯特空间维数和两组结果的个数刻画开性。测量对空间采用效应矩阵逐项收敛所诱导的相对拓扑。",
+      "credit": "阿林达姆·米特拉在结语第二项提出拓扑问题，并在预备知识一节给出各层定义，注明这些层的层级关系源于泰科·海诺萨里的研究。",
+      "motivation": "测量对空间的拓扑决定经典性层在取极限时是否保持成员资格，以及层中的点经微小变化后是否仍留在该层。米特拉询问四个经典性层各自的这两种性质。",
+      "statement": "对每个正的有限维数 $d$ 和每组非空有限结果集 $X$、$Y$，令 $\\mathcal O_X^d \\times \\mathcal O_Y^d$ 为 $\\mathbb C^d$ 上分别以这两个集合为结果集的 POVM 对空间，赋予由效应矩阵逐项收敛诱导的相对拓扑。判定广播、单侧广播、相互无扰动和无扰动这四层在该空间中各自是否为开集、是否为闭集。\n\nLean 目标要求证明，对上述所有参数，四层均为闭集，且其开性如下。记 $m=|X|$、$n=|Y|$。\n\n- 广播层为开集，当且仅当 $d=1$，或 $m=1$ 且 $n\\le 2$，或 $n=1$ 且 $m\\le 2$。\n- 其余三层各自为开集，当且仅当 $d=1$、$m=1$、$n=1$ 中至少一个成立。",
+      "title": "量子测量的哪些经典性层是开集或闭集？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232255-3586-TopologyOfQuantumMeasurementClassicalityLayers",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included in all four openness conditions. A singleton outcome makes its effect the identity. Full broadcasting then separates an opposite outcome count of at most two from counts of three or greater, and all three other conditions include every singleton case.",
+    "correspondence": {
+      "conclusion": "The target asserts that each of the four layers is closed and gives a separate openness equivalence for each. Full broadcasting has a stricter outcome-count condition in the singleton cases.",
+      "correspondence": "The README specifies the relative topology of convergence in each effect matrix entry and records proposed classifications as obligations to prove. Lean uses the corresponding topology on the product of the two observable subtypes.",
+      "definitions": "Finite matrices give effects and states. Positive semidefinite Choi matrices with the partial trace over the output equal to the input identity encode channels. Instruments use positive semidefinite Choi matrices for the branches and a trace-preserving sum.",
+      "hypotheses": "The ambient space fixes one positive finite Hilbert space dimension and two nonempty finite outcome sets. Relabeling effects by their outcome indices identifies each set with the corresponding finite type.",
+      "reviewer": "site-review-WHH8-BPrXrMNlSRcxra5gh4bqiONQ9yvfzjYhWc1BwQ",
+      "scope": "The sets are the four inclusive layers of Section Two. Section Three separately defines weak strips between adjacent layers. The paper leaves the topology question open, and the frozen classification is the proposition for proof.",
+      "source_statement": "Mitra asks which classicality layers are open or closed in the second item of Section Four, page nine. Section Two supplies the ambient pair space and four layer definitions, and the question excludes compatibility."
+    },
+    "dependencies": "The target uses Mathlib for finite sums, matrices, positivity, trace, tensor products and topology. The exact correspondence uses the input-first Choi convention, and the proposition has no imported upstream proof dependency.",
+    "domains": "For each positive dimension and positive pair of outcome counts, each observable is an outcome-indexed family of positive semidefinite complex matrices summing to the identity, with the induced topology from the ambient functions.",
+    "nonvacuity": "For any admitted sizes, assigning the identity to one outcome and zero to every remaining outcome yields a POVM on each side. A basis vector gives a valid density matrix, so the universal tests over states have inputs.",
+    "preparer": "site-publication-e415612ccb105a2dba989743496a34c323ef060a",
+    "reviewer": "site-review-WHH8-BPrXrMNlSRcxra5gh4bqiONQ9yvfzjYhWc1BwQ",
+    "source_sha256": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd",
+    "target_digest": "618187cb52c1080492da4af3a5fcaeb605ff05bbb6c044d77df025a34c63a3db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arindam Mitra"
+    ],
+    "locator": "Section Four, Conclusion, page nine, right column, second item. Section Two, pages two and three, defines the layers.",
+    "path": "README.md",
+    "prior_credit": "Arindam Mitra posed the topology question in the second item of the conclusion and defined the four layers in the preliminaries.",
+    "revision": "e415612ccb105a2dba989743496a34c323ef060a",
+    "sha256": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd"
+  },
+  "source_digest": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd",
+  "sources": {
+    "README.md": {
+      "sha256": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Kronecker ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d m n : ℕ), 0 < d → 0 < m → 0 < n →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let identityEffect : M := 1\n    let isDensity (ρ : M) : Prop := Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let Observable (k : ℕ) :=\n      {A : Fin k → M // (∀ x, Matrix.PosSemidef (A x)) ∧ ∑ x, A x = identityEffect}\n    let Pair := Observable m × Observable n\n    let Choi (out : Type) := Matrix (Fin d × out) (Fin d × out) ℂ\n    let isTracePreserving (out : Type) [Fintype out] (J : Choi out) : Prop :=\n      ∀ i j : Fin d, (∑ a : out, J (i, a) (j, a)) = identityEffect i j\n    let applyChoi (out : Type) (J : Choi out) (ρ : M) : Matrix out out ℂ :=\n      Matrix.of fun a b => ∑ i : Fin d, ∑ j : Fin d, ρ i j * J (i, a) (j, b)\n    let Output := Fin d × Fin d\n    let preservesLeft (J : Choi Output) (ρ E : M) : Prop :=\n      Matrix.trace (applyChoi Output J ρ * (E ⊗ₖ identityEffect)) = Matrix.trace (ρ * E)\n    let preservesRight (J : Choi Output) (ρ E : M) : Prop :=\n      Matrix.trace (applyChoi Output J ρ * (identityEffect ⊗ₖ E)) = Matrix.trace (ρ * E)\n    let broadcastable : Set Pair :=\n      {p | ∃ J : Choi Output,\n        Matrix.PosSemidef J ∧ isTracePreserving Output J ∧\n        ∀ ρ : M, isDensity ρ →\n          (∀ x : Fin m, preservesLeft J ρ (p.1.val x) ∧ preservesRight J ρ (p.1.val x)) ∧\n          (∀ y : Fin n, preservesLeft J ρ (p.2.val y) ∧ preservesRight J ρ (p.2.val y))}\n    let oneSideBroadcastable : Set Pair :=\n      {p | ∃ J : Choi Output,\n        Matrix.PosSemidef J ∧ isTracePreserving Output J ∧\n        ∀ ρ : M, isDensity ρ →\n          (∀ x : Fin m, preservesLeft J ρ (p.1.val x)) ∧\n          (∀ y : Fin n, preservesRight J ρ (p.2.val y))}\n    let measuresWithoutDisturbing (k l : ℕ) (A : Fin k → M) (B : Fin l → M) : Prop :=\n      ∃ J : Fin k → Choi (Fin d),\n        (∀ x, Matrix.PosSemidef (J x)) ∧ isTracePreserving (Fin d) (∑ x, J x) ∧\n        ∀ ρ : M, isDensity ρ →\n          (∀ x : Fin k, Matrix.trace (applyChoi (Fin d) (J x) ρ) = Matrix.trace (ρ * A x)) ∧\n          (∀ y : Fin l,\n            Matrix.trace (applyChoi (Fin d) (∑ x, J x) ρ * B y) = Matrix.trace (ρ * B y))\n    let forward : Set Pair := {p | measuresWithoutDisturbing m n p.1.val p.2.val}\n    let backward : Set Pair := {p | measuresWithoutDisturbing n m p.2.val p.1.val}\n    let mutuallyNondisturbing : Set Pair := forward ∩ backward\n    let nondisturbing : Set Pair := forward ∪ backward\n    let openBroadcasting := d = 1 ∨ (m = 1 ∧ n ≤ 2) ∨ (n = 1 ∧ m ≤ 2)\n    let openOtherLayers := d = 1 ∨ m = 1 ∨ n = 1\n    IsClosed broadcastable ∧ IsClosed oneSideBroadcastable ∧\n    IsClosed mutuallyNondisturbing ∧ IsClosed nondisturbing ∧\n    (IsOpen broadcastable ↔ openBroadcasting) ∧\n    (IsOpen oneSideBroadcastable ↔ openOtherLayers) ∧\n    (IsOpen mutuallyNondisturbing ↔ openOtherLayers) ∧\n    (IsOpen nondisturbing ↔ openOtherLayers)\n",
+    "state": "preparing",
+    "target_digest": "618187cb52c1080492da4af3a5fcaeb605ff05bbb6c044d77df025a34c63a3db"
+  },
+  "target_id": "proposition"
+}
