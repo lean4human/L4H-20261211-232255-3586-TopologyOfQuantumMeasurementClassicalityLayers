@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232255-3586-TopologyOfQuantumMeasurementClassicalityLayers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive finite dimension $d$ and each choice of nonempty finite outcome sets $X$ and $Y$, let $\\mathcal O_X^d \\times \\mathcal O_Y^d$ be the space of pairs of POVMs on $\\mathbb C^d$ with those respective outcome sets. Equip it with the relative topology from entrywise convergence of the effect matrices. Determine which of the broadcastable, one-side broadcastable, mutually nondisturbing, and nondisturbing layers are open and which are closed in this space.\n\nThe Lean target asks for a proof that all four layers are closed for every such choice of parameters and that their openness is classified as follows. Write $m=|X|$ and $n=|Y|$.\n\n- The broadcastable layer is open exactly when $d=1$, or $m=1$ and $n\\le 2$, or $n=1$ and $m\\le 2$.\n- Each of the other three layers is open exactly when $d=1$, $m=1$, or $n=1$.",
+          "title": "Which layers of quantum measurement classicality are open or closed?",
+          "value": "The target classifies both openness and closedness for four layers of classicality of observable pairs in all finite dimensions and for every choice of finite outcome sets."
+        },
+        "zh": {
+          "statement": "对每个正的有限维数 $d$ 和每组非空有限结果集 $X$、$Y$，令 $\\mathcal O_X^d \\times \\mathcal O_Y^d$ 为 $\\mathbb C^d$ 上分别以这两个集合为结果集的 POVM 对空间，赋予由效应矩阵逐项收敛诱导的相对拓扑。判定广播、单侧广播、相互无扰动和无扰动这四层在该空间中各自是否为开集、是否为闭集。\n\nLean 目标要求证明，对上述所有参数，四层均为闭集，且其开性如下。记 $m=|X|$、$n=|Y|$。\n\n- 广播层为开集，当且仅当 $d=1$，或 $m=1$ 且 $n\\le 2$，或 $n=1$ 且 $m\\le 2$。\n- 其余三层各自为开集，当且仅当 $d=1$、$m=1$、$n=1$ 中至少一个成立。",
+          "title": "量子测量的哪些经典性层是开集或闭集？",
+          "value": "目标在任意有限维数及任意有限结果集下，完整判定可观测量对的四个经典性层各自的开性与闭性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arindam Mitra"
+        ],
+        "locator": "Section Four, Conclusion, page nine, right column, second item. Section Two, pages two and three, defines the layers.",
+        "path": "README.md",
+        "prior_credit": "Arindam Mitra posed the topology question in the second item of the conclusion and defined the four layers in the preliminaries.",
+        "revision": "e415612ccb105a2dba989743496a34c323ef060a",
+        "sha256": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd"
+      },
+      "state": "preparing",
+      "target_digest": "618187cb52c1080492da4af3a5fcaeb605ff05bbb6c044d77df025a34c63a3db"
+    }
+  }
 }
