@@ -24,6 +24,30 @@
           "value": "目标在任意有限维数及任意有限结果集下，完整判定可观测量对的四个经典性层各自的开性与闭性。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included in all four openness conditions. A singleton outcome makes its effect the identity. Full broadcasting then separates an opposite outcome count of at most two from counts of three or greater, and all three other conditions include every singleton case.",
+        "correspondence": {
+          "conclusion": "The target asserts that each of the four layers is closed and gives a separate openness equivalence for each. Full broadcasting has a stricter outcome-count condition in the singleton cases.",
+          "correspondence": "The README specifies the relative topology of convergence in each effect matrix entry and records proposed classifications as obligations to prove. Lean uses the corresponding topology on the product of the two observable subtypes.",
+          "definitions": "Finite matrices give effects and states. Positive semidefinite Choi matrices with the partial trace over the output equal to the input identity encode channels. Instruments use positive semidefinite Choi matrices for the branches and a trace-preserving sum.",
+          "hypotheses": "The ambient space fixes one positive finite Hilbert space dimension and two nonempty finite outcome sets. Relabeling effects by their outcome indices identifies each set with the corresponding finite type.",
+          "reviewer": "site-review-WHH8-BPrXrMNlSRcxra5gh4bqiONQ9yvfzjYhWc1BwQ",
+          "scope": "The sets are the four inclusive layers of Section Two. Section Three separately defines weak strips between adjacent layers. The paper leaves the topology question open, and the frozen classification is the proposition for proof.",
+          "source_statement": "Mitra asks which classicality layers are open or closed in the second item of Section Four, page nine. Section Two supplies the ambient pair space and four layer definitions, and the question excludes compatibility."
+        },
+        "dependencies": "The target uses Mathlib for finite sums, matrices, positivity, trace, tensor products and topology. The exact correspondence uses the input-first Choi convention, and the proposition has no imported upstream proof dependency.",
+        "domains": "For each positive dimension and positive pair of outcome counts, each observable is an outcome-indexed family of positive semidefinite complex matrices summing to the identity, with the induced topology from the ambient functions.",
+        "evidence": {
+          "audit_sha256": "718a44bc922135e861ca3e8e5b8015c1bba50dca70b0846c0a33fa667a9bacc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0118de1e8833484a851f1032e80833839ccf817ffbe7be2cc85221304b6925d"
+        },
+        "nonvacuity": "For any admitted sizes, assigning the identity to one outcome and zero to every remaining outcome yields a POVM on each side. A basis vector gives a valid density matrix, so the universal tests over states have inputs.",
+        "preparer": "site-publication-e415612ccb105a2dba989743496a34c323ef060a",
+        "reviewer": "site-review-WHH8-BPrXrMNlSRcxra5gh4bqiONQ9yvfzjYhWc1BwQ",
+        "source_sha256": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd",
+        "target_digest": "618187cb52c1080492da4af3a5fcaeb605ff05bbb6c044d77df025a34c63a3db"
+      },
       "source": {
         "authors": [
           "Arindam Mitra"
@@ -34,7 +58,7 @@
         "revision": "e415612ccb105a2dba989743496a34c323ef060a",
         "sha256": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "618187cb52c1080492da4af3a5fcaeb605ff05bbb6c044d77df025a34c63a3db"
     }
   }
