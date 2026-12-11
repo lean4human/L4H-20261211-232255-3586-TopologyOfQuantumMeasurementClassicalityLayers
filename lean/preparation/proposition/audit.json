@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and singleton outcome sets are included. Empty outcome sets cannot normalize to the identity at positive dimension.",
+      "clause": "parameters-and-topology",
+      "conclusion": "The ambient topology for all four tests is inherited from the product of the two spaces of effect families, which means convergence in every matrix entry.",
+      "definitions": "A finite outcome set is relabeled as a finite index type. Each observable subtype imposes positive semidefinite effects and their identity sum.",
+      "dependencies": "The finite function and matrix topologies, then the subtype and product topologies, give precisely the stated topology on observable pairs.",
+      "hypotheses": "The positive dimension and outcome counts instantiate the finite setting of Section Two. Each point of the pair space consists of observables on the same Hilbert space.",
+      "nonvacuity": "For every allowed choice of parameters, putting the identity on one outcome and zero on the rest gives an observable on each side.",
+      "quantifiers": "For every positive dimension and every pair of positive finite outcome counts, the assertions concern the entire corresponding space of observable pairs.",
+      "scope_and_credit": "Section Two subsection A fixes the outcome sets and ambient product. The explicit relative topology spells out the convention used to interpret Mitra’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In one dimension the density is the scalar identity. A branch can vanish, and the trace condition still applies to the sum of the branches.",
+      "clause": "states-and-channels",
+      "conclusion": "The resulting maps are exactly the channels used by the two broadcasting predicates, and the same construction represents branch maps through their Choi matrices.",
+      "definitions": "Positivity and trace one specify density matrices. For the input-first Choi convention, the block at two input indices is the image of the corresponding matrix unit, so applying the map contracts with the input matrix entries in that order.",
+      "dependencies": "The finite-dimensional Choi correspondence justifies this representation. The partial-trace condition tests preservation of trace on the matrix units and hence on every input.",
+      "hypotheses": "Positive semidefiniteness of the Choi matrix expresses complete positivity. Its output partial trace equals the input identity for a trace-preserving map.",
+      "nonvacuity": "A rank one projection onto a unit basis vector gives a density matrix. The identity map has an admissible Choi matrix for system-to-system channels.",
+      "quantifiers": "The same density predicate is used for every input state in every layer. Trace preservation of a Choi matrix is imposed on every pair of input indices.",
+      "scope_and_credit": "Mitra’s Section Two subsections B and C describe channels and instruments. The Choi matrix is the frozen target’s concrete representation of those maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identity effect only tests trace preservation. A zero effect imposes an equality between zero expectations on both sides.",
+      "clause": "broadcastability",
+      "conclusion": "One chosen map must broadcast both observables. The two effect families each require both marginal trace identities for every input state.",
+      "definitions": "Left preservation pairs the output with the effect tensored with the identity. Right preservation switches the factors while retaining the same input expectation.",
+      "dependencies": "The two tensor placements implement the marginals directly by trace pairing. The Choi conditions are the channel conditions from the preceding clause.",
+      "hypotheses": "The witness is positive semidefinite with the partial trace over the output equal to the input identity. The input is a density matrix and the output uses two copies of the same system.",
+      "nonvacuity": "For two observables consisting of an identity effect and zeros, the channel that prepares a fixed output density broadcasts both.",
+      "quantifiers": "Each pair has a single existential channel witness. After that choice, both marginals are tested for every density state and every effect of either observable.",
+      "scope_and_credit": "Mitra’s Definition Three and Equation Five specify the shared witness and both marginals. The reading asks about the set of all pairs that satisfy this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one observable has a single identity effect, that marginal equality follows from trace preservation for every density input.",
+      "clause": "one-side-broadcastability",
+      "conclusion": "The definition requires one marginal identity for each observable, with the two observables assigned to opposite output factors.",
+      "definitions": "The first observable is tested on the first output through left preservation. The second observable is tested on the second output through right preservation.",
+      "dependencies": "The right and left trace predicates use the same map and the standard Kronecker product on the two finite index types.",
+      "hypotheses": "The channel has the same positive semidefinite and trace-preserving Choi constraints as for full broadcasting, with the same two system copies.",
+      "nonvacuity": "Any pair consisting of identity effects and zero effects satisfies the one-sided equalities through a fixed-output channel.",
+      "quantifiers": "One channel is chosen for the pair before quantifying over all density matrices and then over every result of the corresponding measurement.",
+      "scope_and_credit": "Mitra’s Definition Four and Equations Six and Seven give these two asymmetric tests within the inclusive one-side broadcastable layer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The instrument for a singleton identity observable can be the identity channel. Branches with zero effects are allowed for larger outcome sets.",
+      "clause": "instrument-directions",
+      "conclusion": "The forward condition measures the first observable and preserves the second. The backward condition exchanges them. Their intersection gives mutual nondisturbance and their union gives nondisturbance.",
+      "definitions": "The probability of a result is the trace of the corresponding branch output. The preserved expectation is taken after applying the sum of all branch maps.",
+      "dependencies": "Addition of Choi matrices corresponds to addition of branch maps. Trace pairing with an effect computes its probability after the total instrument.",
+      "hypotheses": "The branch Choi matrices are positive semidefinite, and their sum satisfies the trace-preserving constraint. Input and output lie on the same system.",
+      "nonvacuity": "An identity map on the designated identity outcome, with zero maps on other outcomes, witnesses both directions for a pair of identity-and-zero observables.",
+      "quantifiers": "For a fixed direction choose one instrument before testing all density matrices, all results of the measured observable and all effects of the preserved observable. The reverse direction chooses its own instrument.",
+      "scope_and_credit": "Mitra’s Section Two subsection C and Definitions Five and Six give Equations Eight and Nine and the two logical combinations of the directional tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal closure conjuncts include dimension one and either singleton outcome space, even when different layers have different openness behavior.",
+      "clause": "four-closedness-obligations",
+      "conclusion": "The first four conjuncts assert closedness separately for broadcastable, one-side broadcastable, mutually nondisturbing and nondisturbing pairs.",
+      "definitions": "Closedness is tested relative to all observable pairs of the specified sizes in the topology inherited from the effect matrix entries.",
+      "dependencies": "These goals use the same product subtype topology and membership predicates as the definitions. Closedness of each layer remains a proof obligation.",
+      "hypotheses": "Each layer is defined by the appropriate channel or instrument witnesses. The target assumes the common dimension and outcome counts are positive.",
+      "nonvacuity": "Every admitted ambient space has an identity-and-zero observable pair, which also admits the witnesses for all four layers.",
+      "quantifiers": "For every permitted dimension and outcome count, each of the four closedness assertions must hold simultaneously in that fixed pair space.",
+      "scope_and_credit": "Closure is one half of Mitra’s question on page nine. The affirmative closure claims are supplied by the frozen proposition as candidate answers for all four layers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The opposite count of two is included for a singleton measurement, while three is outside that case. When both outcome counts exceed one, the dimension-one disjunct is the only permitted case.",
+      "clause": "broadcastability-openness",
+      "conclusion": "The equivalence requires proofs both of openness in the listed cases and of failure of openness for every permitted triple outside them.",
+      "definitions": "The first disjunct is dimension one. The other two disjuncts require a singleton outcome count on either side and at most two outcomes on the opposite side.",
+      "dependencies": "The equivalence uses the four-layer pair space topology applied to the broadcastable set. Neither direction of this openness equivalence is assumed by the target.",
+      "hypotheses": "Openness is measured in the fixed pair space. Positivity holds for both outcome counts, and the broadcastable predicate requires simultaneous preservation of both marginals.",
+      "nonvacuity": "The boundary distinguishes valid parameter triples, including dimension two with one and two outcomes versus dimension two with one and three outcomes.",
+      "quantifiers": "For every permitted triple of natural numbers, the broadcastable layer is open if and only if that triple satisfies the stated disjunction.",
+      "scope_and_credit": "Mitra asks for the openness determination. The precise disjunction is the frozen target’s proposed answer, with the question credited to Mitra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton side qualifies even when the opposite side has three or more outcomes. For dimension at least two and both counts at least two, the condition is false.",
+      "clause": "other-layers-openness",
+      "conclusion": "The target separately asserts both implications for one-side broadcastability, mutual nondisturbance and nondisturbance.",
+      "definitions": "The condition is a disjunction of dimension one, exactly one outcome on the first side, and exactly one outcome on the second side.",
+      "dependencies": "The three equivalences share a parameter predicate and use the earlier set definitions, the intersection and union, and the topology of the same ambient pairs.",
+      "hypotheses": "All three tests use the fixed pair space and their respective membership predicates. An outcome count of one is allowed with any positive count on the other side.",
+      "nonvacuity": "For example, dimension two with a singleton side and three outcomes opposite it is a valid triple at which the proposed criterion differs from full broadcasting.",
+      "quantifiers": "For each permitted triple, each of the other three layers has its own openness equivalence with the same condition on the parameters.",
+      "scope_and_credit": "Mitra’s conclusion asks about these inclusive classicality layers. The classification is a proof obligation formulated by the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0118de1e8833484a851f1032e80833839ccf817ffbe7be2cc85221304b6925d",
+  "repository": "lean4human/L4H-20261211-232255-3586-TopologyOfQuantumMeasurementClassicalityLayers",
+  "reviewer_operation": "site-review-WHH8-BPrXrMNlSRcxra5gh4bqiONQ9yvfzjYhWc1BwQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second item of Mitra’s conclusion asks which classicality layers are open or closed and expressly excepts compatibility. The fixed finite-dimensional and finite-outcome pair space and all four inclusive layers are given in Section Two. The frozen manuscript specifies the topology and proposed answers. The clauses cover the ambient space, states and witnesses, all layer membership predicates, the four independent closedness conjuncts and all four openness equivalences, including the special behavior of singleton outcome sets under full broadcasting. The previous conclusion item concerns extremal channels, and the subsequent item concerns higher-dimensional nonconvexity.",
+  "source_digest": "fe6e2ef97da6ec2e024ec06b9ebaef295bb84e7ad0ed865d3b5a592484b409dd",
+  "target_id": "proposition"
+}
